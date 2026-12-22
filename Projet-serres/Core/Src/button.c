@@ -1,7 +1,7 @@
 /**
  * @file    button.c
  * @brief   Lecture des quatre boutons toutes les ms : anti-rebond, appui court, appui long, appui maintenu.
- * @author  Lucas Olivet, Axel Guilly
+ * @author  Lucas Olivet et son binôme
  * @date    14/12/2026
  */
 

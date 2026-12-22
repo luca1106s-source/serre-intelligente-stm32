@@ -6,7 +6,7 @@ Mini-serre automatique pilotée par un microcontrôleur STM32 et programmée en 
 Elle mesure la température, l'humidité du sol et la luminosité, puis commande une pompe, un ventilateur et un éclairage.
 Elle se règle avec quatre boutons et un écran LCD, fonctionne sans PC et peut être supervisée depuis Node-RED.
 
-Projet du module Microcontrôleur (CESI, 4e année), réalisé en binôme par **Lucas Olivet** et **Axel Guilly**.
+Projet du module Microcontrôleur (CESI, 4e année), réalisé en binôme par **Lucas Olivet** et un camarade de promotion.
 
 ## Points techniques
 

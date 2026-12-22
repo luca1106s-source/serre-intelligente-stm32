@@ -1,7 +1,7 @@
 /**
  * @file    lcd.c
  * @brief   Pilote de l'écran LCD de la serre intelligente.
- * @author  Lucas Olivet, Axel Guilly
+ * @author  Lucas Olivet et son binôme
  * @date    07/12/2026
  */
 

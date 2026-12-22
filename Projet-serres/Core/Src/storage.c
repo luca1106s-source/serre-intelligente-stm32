@@ -1,7 +1,7 @@
 /**
  * @file    storage.c
  * @brief   Sauvegarde des réglages de la serre dans la mémoire flash.
- * @author  Lucas Olivet, Axel Guilly
+ * @author  Lucas Olivet et son binôme
  * @date    07/12/2026
  */
 

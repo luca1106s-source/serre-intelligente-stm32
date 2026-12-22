@@ -1,7 +1,7 @@
 /**
  * @file    serial.h
  * @brief   Envoi de texte et réception de commandes sur la liaison série USART2.
- * @author  Lucas Olivet, Axel Guilly
+ * @author  Lucas Olivet et son binôme
  * @date    07/12/2026
  */
 

@@ -1,7 +1,7 @@
 /**
  * @file    greenhouse.c
  * @brief   Logique de la serre : écrans, boutons, seuils, actionneurs.
- * @author  Lucas Olivet, Axel Guilly
+ * @author  Lucas Olivet et son binôme
  * @date    07/12/2026
  */
 

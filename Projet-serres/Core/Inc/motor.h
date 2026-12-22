@@ -1,7 +1,7 @@
 /**
  * @file    motor.h
  * @brief   Commande de la pompe et du ventilateur en PWM.
- * @author  Lucas Olivet, Axel Guilly
+ * @author  Lucas Olivet et son binôme
  * @date    07/12/2026
  */
 

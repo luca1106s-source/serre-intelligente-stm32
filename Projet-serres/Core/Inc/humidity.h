@@ -1,7 +1,7 @@
 /**
  * @file    humidity.h
  * @brief   Lecture du capteur d'humidité capacitif et conversion en pourcentage.
- * @author  Lucas Olivet, Axel Guilly
+ * @author  Lucas Olivet et son binôme
  * @date    07/12/2026
  */
 

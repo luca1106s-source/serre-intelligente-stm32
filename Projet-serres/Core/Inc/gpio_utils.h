@@ -1,7 +1,7 @@
 /**
  * @file    gpio_utils.h
  * @brief   Fonction utilitaire, sert à écrire plus simplement sur une broche GPIO.
- * @author  Lucas Olivet, Axel Guilly
+ * @author  Lucas Olivet et son binôme
  * @date    07/12/2026
  */
 

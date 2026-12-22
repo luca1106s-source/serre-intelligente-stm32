@@ -1,7 +1,7 @@
 /**
  * @file    temperature.h
  * @brief   Lecture de la température de la serre avec le capteur TMP235.
- * @author  Lucas Olivet, Axel Guilly
+ * @author  Lucas Olivet et son binôme
  * @date    07/12/2026
  */
 

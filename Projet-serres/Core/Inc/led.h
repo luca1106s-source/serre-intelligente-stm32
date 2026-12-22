@@ -1,7 +1,7 @@
 /**
  * @file    led.h
  * @brief   Commande de l'éclairage de la serre en PWM.
- * @author  Lucas Olivet, Axel Guilly
+ * @author  Lucas Olivet et son binôme
  * @date    07/12/2026
  */
 

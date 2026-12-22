@@ -1,7 +1,7 @@
 /**
  * @file    humidity.c
  * @brief   Lecture du capteur d'humidité capacitif par l'ADC et conversion en pourcentage.
- * @author  Lucas Olivet, Axel Guilly
+ * @author  Lucas Olivet et son binôme
  * @date    07/12/2026
  */
 #include "main.h"

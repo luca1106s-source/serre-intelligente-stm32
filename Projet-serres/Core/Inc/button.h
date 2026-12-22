@@ -1,7 +1,7 @@
 /**
  * @file    button.h
  * @brief   Gestion des quatre boutons : appui court, appui long, appui maintenu.
- * @author  Lucas Olivet, Axel Guilly
+ * @author  Lucas Olivet et son binôme
  * @date    07/12/2026
  */
 

@@ -2,7 +2,7 @@
  * @file    storage.h
  * @brief   Sauvegarde des réglages de la serre dans la mémoire flash
  *          (étalonnage, seuils, compteur de redémarrages par watchdog, temps de fonctionnement, etc).
- * @author  Lucas Olivet, Axel Guilly
+ * @author  Lucas Olivet et son binôme
  * @date    07/12/2026
  */
 

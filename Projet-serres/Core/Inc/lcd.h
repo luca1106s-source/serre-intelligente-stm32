@@ -1,7 +1,7 @@
 /**
  * @file    lcd.h
  * @brief   Pilote de l'écran LCD (contrôleur HD44780, mode 4 bits).
- * @author  Lucas Olivet, Axel Guilly
+ * @author  Lucas Olivet et son binôme
  * @date    07/12/2026
  */
 

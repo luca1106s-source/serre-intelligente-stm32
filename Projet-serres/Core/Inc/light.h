@@ -1,7 +1,7 @@
 /**
  * @file    light.h
  * @brief   Lecture de la luminosité de la serre avec le capteur.
- * @author  Lucas Olivet, Axel Guilly
+ * @author  Lucas Olivet et son binôme
  * @date    07/12/2026
  */
 

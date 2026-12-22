@@ -1,7 +1,7 @@
 /**
  * @file    light.c
  * @brief   Lecture de la luminosité de la serre par l'ADC.
- * @author  Lucas Olivet, Axel Guilly
+ * @author  Lucas Olivet et son binôme
  * @date    07/12/2026
  */
 
