@@ -35,6 +35,9 @@
 /** @brief Hystérésis de la pompe elle s'arrete quand l'humidité dépasse le seuil de cette valeur en %. */
 #define HUMIDITY_HYSTERESIS 5U
 
+/** @brief Seuil d'humidité maximal réglable en %, pour que seuil + hystérésis reste atteignable (moins de 100 %). */
+#define HUMIDITY_THRESHOLD_MAX (HUMIDITY_MAX - HUMIDITY_HYSTERESIS - 1U)
+
 /** @brief Hystérésis du ventilateur il s'arrete quand la temperature descend en dessous du seuil moins cette valeur en°C. */
 #define TEMPERATURE_HYSTERESIS 10U
 
@@ -257,7 +260,7 @@ static void process_command(const char *command) {
             temperature_threshold = limit(value, THRESHOLD_MIN, TEMPERATURE_MAX);
             break;
         case 'H':
-            humidity_threshold = limit(value, THRESHOLD_MIN, HUMIDITY_MAX);
+            humidity_threshold = limit(value, THRESHOLD_MIN, HUMIDITY_THRESHOLD_MAX);
             break;
         case 'L':
             light_threshold = limit(value, THRESHOLD_MIN, LIGHT_MAX);
@@ -311,7 +314,7 @@ void greenhouse_init(void) {
         dry_calibration = saved.dry_calibration;
         wet_calibration = saved.wet_calibration;
         temperature_threshold = saved.temperature_threshold;
-        humidity_threshold = saved.humidity_threshold;
+        humidity_threshold = limit(saved.humidity_threshold, THRESHOLD_MIN, HUMIDITY_THRESHOLD_MAX);
         light_threshold = saved.light_threshold;
         watchdog_resets = saved.watchdog_resets;
         pump_runtime_ms = saved.pump_runtime_ms;
@@ -483,6 +486,7 @@ void greenhouse_loop(void) {
                 if (mode == MODE_AUTO) {
 
                     mode = MODE_MANUAL;
+                    pump = fan = led = false; // tout est arrêté en quittant le mode auto
 
                 } else if ((mode == MODE_MANUAL) && (dry_calibration > wet_calibration)) {
 
@@ -534,7 +538,7 @@ void greenhouse_loop(void) {
 
         case SCREEN_HUMIDITY_THRESHOLD:
 
-            if (adjust_threshold(&humidity_threshold, THRESHOLD_MIN, HUMIDITY_MAX)) {
+            if (adjust_threshold(&humidity_threshold, THRESHOLD_MIN, HUMIDITY_THRESHOLD_MAX)) {
 
                 settings_changed = true;
             }
@@ -542,11 +546,12 @@ void greenhouse_loop(void) {
 
         case SCREEN_HUMIDITY_CALIBRATION:
 
-            if (button_short_press(BUTTON_FAN)) {
+            // étalonnage modifiable seulement en mode manuel, comme avec les commandes D et W
+            if (button_short_press(BUTTON_FAN) && mode == MODE_MANUAL) {
                 dry_calibration = humidity_raw;
                 (void)save_settings();
             }
-            if (button_short_press(BUTTON_PUMP)) {
+            if (button_short_press(BUTTON_PUMP) && mode == MODE_MANUAL) {
                 wet_calibration = humidity_raw;
                 (void)save_settings();
             }

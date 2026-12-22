@@ -111,7 +111,7 @@ Le code écrit pour le projet se trouve dans `Projet-serres/Core/` (`Src/` pour 
 
 ### Étalonnage du capteur d'humidité
 
-1. Aller sur l'écran **Étalonnage humidité**.
+1. En mode MANU, aller sur l'écran **Étalonnage humidité**.
 2. Planter le capteur dans de la **terre sèche**, attendre que la mesure se stabilise, appuyer sur **VENTILATEUR (Blanc)**.
 3. **Arroser** la terre, attendre la stabilisation, appuyer sur **POMPE (Rouge)**.
 
@@ -172,7 +172,7 @@ Une lettre **majuscule**, suivie d'un nombre si besoin, puis Entrée. Elles fonc
 | `A` | Passe en AUTO (ignorée si le capteur n'est pas étalonné) | Tous |
 | `M` | Passe en MANU et arrête tous les actionneurs | Tous |
 | `T250` | Seuil de température, en dixièmes de °C (1 à 1000) | Tous |
-| `H40` | Seuil d'humidité, en % (1 à 100) | Tous |
+| `H40` | Seuil d'humidité, en % (1 à 94) | Tous |
 | `L60` | Seuil de luminosité, en % (1 à 100) | Tous |
 | `P1` / `P0` | Pompe marche / arrêt | MANU |
 | `F1` / `F0` | Ventilateur marche / arrêt | MANU |

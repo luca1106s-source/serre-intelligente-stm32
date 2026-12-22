@@ -11,7 +11,7 @@
 /** @brief Température maximale réglable et affichable en °C. */
 #define TEMPERATURE_MAX 1000U
 
-/** @brief Humidité maximale réglable et affichable en %. */
+/** @brief Humidité maximale affichable en %. */
 #define HUMIDITY_MAX 100U
 
 /** @brief Luminosité maximale réglable et affichable en %. */
