@@ -1,0 +1,1965 @@
+[
+  {
+    "id": "tab0001a1b2c3d4e",
+    "type": "tab",
+    "label": "Serre intelligente",
+    "disabled": false,
+    "info": "Interface de la serre (STM32G031K8), version sans nœud function.\nRéception : trame JSON envoyée chaque seconde par greenhouse.c (USART2, 115200 bauds 8N1).\nEnvoi : commandes A, M, P0/P1, F0/F1, E0/E1, T<dixièmes °C>, H<%>, L<%>, terminées par \\n."
+  },
+  {
+    "id": "cfg0002a1b2c3d4e",
+    "type": "serial-port",
+    "name": "Nucleo serre",
+    "serialport": "COM3",
+    "serialbaud": "115200",
+    "databits": "8",
+    "parity": "none",
+    "stopbits": "1",
+    "waitfor": "",
+    "dtr": "none",
+    "rts": "none",
+    "cts": "none",
+    "dsr": "none",
+    "newline": "\\n",
+    "bin": "false",
+    "out": "char",
+    "addchar": "\\n",
+    "responsetimeout": "10000"
+  },
+  {
+    "id": "cfg0003a1b2c3d4e",
+    "type": "ui-theme",
+    "name": "Thème serre",
+    "colors": {
+      "surface": "#2e7d32",
+      "primary": "#2e7d32",
+      "bgPage": "#f4f7f2",
+      "groupBg": "#ffffff",
+      "groupOutline": "#d9e2d5"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "6px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "cfg0004a1b2c3d4e",
+    "type": "ui-base",
+    "name": "Serre intelligente",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 1,
+    "showDisconnectNotification": true,
+    "allowInstall": false
+  },
+  {
+    "id": "cfg0005a1b2c3d4e",
+    "type": "ui-page",
+    "name": "Serre",
+    "ui": "cfg0004a1b2c3d4e",
+    "path": "/serre",
+    "icon": "sprout",
+    "layout": "grid",
+    "theme": "cfg0003a1b2c3d4e",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "cfg0006a1b2c3d4e",
+    "type": "ui-group",
+    "name": "Mesures",
+    "page": "cfg0005a1b2c3d4e",
+    "width": "6",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "cfg0007a1b2c3d4e",
+    "type": "ui-group",
+    "name": "Actionneurs",
+    "page": "cfg0005a1b2c3d4e",
+    "width": "6",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "cfg0008a1b2c3d4e",
+    "type": "ui-group",
+    "name": "Historique (10 min)",
+    "page": "cfg0005a1b2c3d4e",
+    "width": "12",
+    "height": "1",
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "cfg0009a1b2c3d4e",
+    "type": "ui-group",
+    "name": "Commandes",
+    "page": "cfg0005a1b2c3d4e",
+    "width": "6",
+    "height": "1",
+    "order": 4,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "cfg000aa1b2c3d4e",
+    "type": "ui-group",
+    "name": "Informations",
+    "page": "cfg0005a1b2c3d4e",
+    "width": "6",
+    "height": "1",
+    "order": 5,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "w0011a1b2c3d4e5f",
+    "type": "ui-gauge",
+    "z": "tab0001a1b2c3d4e",
+    "name": "Température",
+    "group": "cfg0006a1b2c3d4e",
+    "order": 1,
+    "value": "payload",
+    "valueType": "msg",
+    "width": "2",
+    "height": "3",
+    "gtype": "gauge-half",
+    "gstyle": "rounded",
+    "title": "Température",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "°C",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "-10",
+        "color": "#1e88e5"
+      },
+      {
+        "from": "15",
+        "color": "#43a047"
+      },
+      {
+        "from": "30",
+        "color": "#fb8c00"
+      },
+      {
+        "from": "40",
+        "color": "#e53935"
+      }
+    ],
+    "min": -10,
+    "max": 50,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 1050,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "w0012a1b2c3d4e5f",
+    "type": "ui-gauge",
+    "z": "tab0001a1b2c3d4e",
+    "name": "Humidité sol",
+    "group": "cfg0006a1b2c3d4e",
+    "order": 2,
+    "value": "payload",
+    "valueType": "msg",
+    "width": "2",
+    "height": "3",
+    "gtype": "gauge-half",
+    "gstyle": "rounded",
+    "title": "Humidité sol",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "%",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#e53935"
+      },
+      {
+        "from": "30",
+        "color": "#fb8c00"
+      },
+      {
+        "from": "50",
+        "color": "#43a047"
+      }
+    ],
+    "min": 0,
+    "max": 100,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 1050,
+    "y": 85,
+    "wires": []
+  },
+  {
+    "id": "w0013a1b2c3d4e5f",
+    "type": "ui-gauge",
+    "z": "tab0001a1b2c3d4e",
+    "name": "Luminosité",
+    "group": "cfg0006a1b2c3d4e",
+    "order": 3,
+    "value": "payload",
+    "valueType": "msg",
+    "width": "2",
+    "height": "3",
+    "gtype": "gauge-half",
+    "gstyle": "rounded",
+    "title": "Luminosité",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "%",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#5c6bc0"
+      },
+      {
+        "from": "30",
+        "color": "#fdd835"
+      },
+      {
+        "from": "70",
+        "color": "#fbc02d"
+      }
+    ],
+    "min": 0,
+    "max": 100,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 1050,
+    "y": 130,
+    "wires": []
+  },
+  {
+    "id": "w0014a1b2c3d4e5f",
+    "type": "ui-chart",
+    "z": "tab0001a1b2c3d4e",
+    "group": "cfg0008a1b2c3d4e",
+    "name": "Température",
+    "label": "Température",
+    "order": 1,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisLabel": "",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "°C",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "",
+    "ymax": "",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "false",
+    "pointRadius": 4,
+    "showLegend": true,
+    "removeOlder": "10",
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "",
+    "colors": [
+      "#e53935"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": "6",
+    "height": "6",
+    "className": "",
+    "interpolation": "linear",
+    "x": 1050,
+    "y": 175,
+    "wires": []
+  },
+  {
+    "id": "w0015a1b2c3d4e5f",
+    "type": "ui-chart",
+    "z": "tab0001a1b2c3d4e",
+    "group": "cfg0008a1b2c3d4e",
+    "name": "Humidité et luminosité",
+    "label": "Humidité et luminosité",
+    "order": 2,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisLabel": "",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "%",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "0",
+    "ymax": "100",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "false",
+    "pointRadius": 4,
+    "showLegend": true,
+    "removeOlder": "10",
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "",
+    "colors": [
+      "#1e88e5",
+      "#fbc02d",
+      "#43a047"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": "6",
+    "height": "6",
+    "className": "",
+    "interpolation": "linear",
+    "x": 1050,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "w0016a1b2c3d4e5f",
+    "type": "ui-gauge",
+    "z": "tab0001a1b2c3d4e",
+    "name": "Pompe",
+    "group": "cfg0007a1b2c3d4e",
+    "order": 1,
+    "value": "payload",
+    "valueType": "msg",
+    "width": "2",
+    "height": "3",
+    "gtype": "gauge-half",
+    "gstyle": "rounded",
+    "title": "Pompe",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "%",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#9e9e9e"
+      },
+      {
+        "from": "1",
+        "color": "#1e88e5"
+      }
+    ],
+    "min": 0,
+    "max": 100,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 1050,
+    "y": 310,
+    "wires": []
+  },
+  {
+    "id": "w0017a1b2c3d4e5f",
+    "type": "ui-gauge",
+    "z": "tab0001a1b2c3d4e",
+    "name": "Ventilateur",
+    "group": "cfg0007a1b2c3d4e",
+    "order": 2,
+    "value": "payload",
+    "valueType": "msg",
+    "width": "2",
+    "height": "3",
+    "gtype": "gauge-half",
+    "gstyle": "rounded",
+    "title": "Ventilateur",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "%",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#9e9e9e"
+      },
+      {
+        "from": "1",
+        "color": "#00897b"
+      }
+    ],
+    "min": 0,
+    "max": 100,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 1050,
+    "y": 355,
+    "wires": []
+  },
+  {
+    "id": "w0018a1b2c3d4e5f",
+    "type": "ui-gauge",
+    "z": "tab0001a1b2c3d4e",
+    "name": "Éclairage",
+    "group": "cfg0007a1b2c3d4e",
+    "order": 3,
+    "value": "payload",
+    "valueType": "msg",
+    "width": "2",
+    "height": "3",
+    "gtype": "gauge-half",
+    "gstyle": "rounded",
+    "title": "Éclairage",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "%",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#9e9e9e"
+      },
+      {
+        "from": "1",
+        "color": "#fbc02d"
+      }
+    ],
+    "min": 0,
+    "max": 100,
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 1050,
+    "y": 400,
+    "wires": []
+  },
+  {
+    "id": "w0019a1b2c3d4e5f",
+    "type": "ui-text",
+    "z": "tab0001a1b2c3d4e",
+    "group": "cfg0007a1b2c3d4e",
+    "order": 4,
+    "width": "6",
+    "height": "1",
+    "name": "Mode",
+    "label": "Mode",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1050,
+    "y": 445,
+    "wires": []
+  },
+  {
+    "id": "w001ba1b2c3d4e5f",
+    "type": "ui-switch",
+    "z": "tab0001a1b2c3d4e",
+    "name": "Mode automatique",
+    "label": "Mode automatique",
+    "group": "cfg0009a1b2c3d4e",
+    "order": 1,
+    "width": "6",
+    "height": "1",
+    "passthru": false,
+    "decouple": false,
+    "topic": "topic",
+    "topicType": "msg",
+    "style": "",
+    "className": "",
+    "layout": "row-spread",
+    "clickableArea": "switch",
+    "onvalue": "A",
+    "onvalueType": "str",
+    "onicon": "",
+    "oncolor": "",
+    "offvalue": "M",
+    "offvalueType": "str",
+    "officon": "",
+    "offcolor": "",
+    "x": 1050,
+    "y": 490,
+    "wires": [
+      [
+        "n001aa1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "w001ca1b2c3d4e5f",
+    "type": "ui-switch",
+    "z": "tab0001a1b2c3d4e",
+    "name": "Pompe (manuel)",
+    "label": "Pompe (manuel)",
+    "group": "cfg0009a1b2c3d4e",
+    "order": 3,
+    "width": "6",
+    "height": "1",
+    "passthru": false,
+    "decouple": false,
+    "topic": "topic",
+    "topicType": "msg",
+    "style": "",
+    "className": "",
+    "layout": "row-spread",
+    "clickableArea": "switch",
+    "onvalue": "P1",
+    "onvalueType": "str",
+    "onicon": "",
+    "oncolor": "",
+    "offvalue": "P0",
+    "offvalueType": "str",
+    "officon": "",
+    "offcolor": "",
+    "x": 1050,
+    "y": 535,
+    "wires": [
+      [
+        "n001aa1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "w001da1b2c3d4e5f",
+    "type": "ui-switch",
+    "z": "tab0001a1b2c3d4e",
+    "name": "Ventilateur (manuel)",
+    "label": "Ventilateur (manuel)",
+    "group": "cfg0009a1b2c3d4e",
+    "order": 4,
+    "width": "6",
+    "height": "1",
+    "passthru": false,
+    "decouple": false,
+    "topic": "topic",
+    "topicType": "msg",
+    "style": "",
+    "className": "",
+    "layout": "row-spread",
+    "clickableArea": "switch",
+    "onvalue": "F1",
+    "onvalueType": "str",
+    "onicon": "",
+    "oncolor": "",
+    "offvalue": "F0",
+    "offvalueType": "str",
+    "officon": "",
+    "offcolor": "",
+    "x": 1050,
+    "y": 580,
+    "wires": [
+      [
+        "n001aa1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "w001ea1b2c3d4e5f",
+    "type": "ui-switch",
+    "z": "tab0001a1b2c3d4e",
+    "name": "Éclairage (manuel)",
+    "label": "Éclairage (manuel)",
+    "group": "cfg0009a1b2c3d4e",
+    "order": 5,
+    "width": "6",
+    "height": "1",
+    "passthru": false,
+    "decouple": false,
+    "topic": "topic",
+    "topicType": "msg",
+    "style": "",
+    "className": "",
+    "layout": "row-spread",
+    "clickableArea": "switch",
+    "onvalue": "E1",
+    "onvalueType": "str",
+    "onicon": "",
+    "oncolor": "",
+    "offvalue": "E0",
+    "offvalueType": "str",
+    "officon": "",
+    "offcolor": "",
+    "x": 1050,
+    "y": 625,
+    "wires": [
+      [
+        "n001aa1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "w001fa1b2c3d4e5f",
+    "type": "ui-text",
+    "z": "tab0001a1b2c3d4e",
+    "group": "cfg0009a1b2c3d4e",
+    "order": 2,
+    "width": "6",
+    "height": "1",
+    "name": "",
+    "label": "",
+    "format": "{{msg.payload}}",
+    "layout": "row-left",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1050,
+    "y": 670,
+    "wires": []
+  },
+  {
+    "id": "w0023a1b2c3d4e5f",
+    "type": "ui-slider",
+    "z": "tab0001a1b2c3d4e",
+    "group": "cfg0009a1b2c3d4e",
+    "name": "Seuil température (°C)",
+    "label": "Seuil température (°C)",
+    "tooltip": "",
+    "order": 6,
+    "width": "6",
+    "height": "1",
+    "passthru": false,
+    "outs": "end",
+    "topic": "topic",
+    "topicType": "msg",
+    "thumbLabel": "always",
+    "showTicks": "false",
+    "min": 5,
+    "max": 50,
+    "step": 0.5,
+    "className": "",
+    "iconPrepend": "",
+    "iconAppend": "",
+    "color": "",
+    "colorTrack": "",
+    "colorThumb": "",
+    "showTextField": true,
+    "x": 1130,
+    "y": 715,
+    "wires": [
+      [
+        "n0020a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "w0024a1b2c3d4e5f",
+    "type": "ui-slider",
+    "z": "tab0001a1b2c3d4e",
+    "group": "cfg0009a1b2c3d4e",
+    "name": "Seuil humidité (%)",
+    "label": "Seuil humidité (%)",
+    "tooltip": "",
+    "order": 7,
+    "width": "6",
+    "height": "1",
+    "passthru": false,
+    "outs": "end",
+    "topic": "topic",
+    "topicType": "msg",
+    "thumbLabel": "always",
+    "showTicks": "false",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "className": "",
+    "iconPrepend": "",
+    "iconAppend": "",
+    "color": "",
+    "colorTrack": "",
+    "colorThumb": "",
+    "showTextField": true,
+    "x": 1130,
+    "y": 760,
+    "wires": [
+      [
+        "n0021a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "w0025a1b2c3d4e5f",
+    "type": "ui-slider",
+    "z": "tab0001a1b2c3d4e",
+    "group": "cfg0009a1b2c3d4e",
+    "name": "Seuil luminosité (%)",
+    "label": "Seuil luminosité (%)",
+    "tooltip": "",
+    "order": 8,
+    "width": "6",
+    "height": "1",
+    "passthru": false,
+    "outs": "end",
+    "topic": "topic",
+    "topicType": "msg",
+    "thumbLabel": "always",
+    "showTicks": "false",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "className": "",
+    "iconPrepend": "",
+    "iconAppend": "",
+    "color": "",
+    "colorTrack": "",
+    "colorThumb": "",
+    "showTextField": true,
+    "x": 1130,
+    "y": 805,
+    "wires": [
+      [
+        "n0022a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "w0026a1b2c3d4e5f",
+    "type": "ui-text",
+    "z": "tab0001a1b2c3d4e",
+    "group": "cfg000aa1b2c3d4e",
+    "order": 1,
+    "width": "6",
+    "height": "1",
+    "name": "Étalonnage sec / mouillé",
+    "label": "Étalonnage sec / mouillé",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1050,
+    "y": 850,
+    "wires": []
+  },
+  {
+    "id": "w0027a1b2c3d4e5f",
+    "type": "ui-text",
+    "z": "tab0001a1b2c3d4e",
+    "group": "cfg000aa1b2c3d4e",
+    "order": 2,
+    "width": "6",
+    "height": "1",
+    "name": "Mesure brute humidité",
+    "label": "Mesure brute humidité",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1050,
+    "y": 895,
+    "wires": []
+  },
+  {
+    "id": "w0028a1b2c3d4e5f",
+    "type": "ui-text",
+    "z": "tab0001a1b2c3d4e",
+    "group": "cfg000aa1b2c3d4e",
+    "order": 3,
+    "width": "6",
+    "height": "1",
+    "name": "Redémarrages watchdog",
+    "label": "Redémarrages watchdog",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1050,
+    "y": 940,
+    "wires": []
+  },
+  {
+    "id": "w0029a1b2c3d4e5f",
+    "type": "ui-text",
+    "z": "tab0001a1b2c3d4e",
+    "group": "cfg000aa1b2c3d4e",
+    "order": 4,
+    "width": "6",
+    "height": "1",
+    "name": "Temps pompe",
+    "label": "Temps pompe",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1050,
+    "y": 985,
+    "wires": []
+  },
+  {
+    "id": "w002aa1b2c3d4e5f",
+    "type": "ui-text",
+    "z": "tab0001a1b2c3d4e",
+    "group": "cfg000aa1b2c3d4e",
+    "order": 5,
+    "width": "6",
+    "height": "1",
+    "name": "Temps ventilateur",
+    "label": "Temps ventilateur",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1050,
+    "y": 1030,
+    "wires": []
+  },
+  {
+    "id": "w002ba1b2c3d4e5f",
+    "type": "ui-text",
+    "z": "tab0001a1b2c3d4e",
+    "group": "cfg000aa1b2c3d4e",
+    "order": 6,
+    "width": "6",
+    "height": "1",
+    "name": "Temps éclairage",
+    "label": "Temps éclairage",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 1050,
+    "y": 1075,
+    "wires": []
+  },
+  {
+    "id": "w002ca1b2c3d4e5f",
+    "type": "ui-text",
+    "z": "tab0001a1b2c3d4e",
+    "group": "cfg000aa1b2c3d4e",
+    "order": 7,
+    "width": "6",
+    "height": "1",
+    "name": "Liaison série",
+    "label": "Liaison série",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 560,
+    "y": 400,
+    "wires": []
+  },
+  {
+    "id": "c002da1b2c3d4e5f",
+    "type": "comment",
+    "z": "tab0001a1b2c3d4e",
+    "name": "① Réglez le port série dans le nœud « Nucleo serre »",
+    "info": "",
+    "x": 230,
+    "y": 20,
+    "wires": []
+  },
+  {
+    "id": "n000ba1b2c3d4e5f",
+    "type": "serial in",
+    "z": "tab0001a1b2c3d4e",
+    "name": "Nucleo (USART2)",
+    "serial": "cfg0002a1b2c3d4e",
+    "x": 110,
+    "y": 120,
+    "wires": [
+      [
+        "n002ea1b2c3d4e5f",
+        "n0010a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n002ea1b2c3d4e5f",
+    "type": "switch",
+    "z": "tab0001a1b2c3d4e",
+    "name": "Ligne JSON ?",
+    "property": "payload",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "regex",
+        "v": "^\\{.*\\}\\s*$",
+        "vt": "str",
+        "case": false
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 290,
+    "y": 120,
+    "wires": [
+      [
+        "n000da1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0010a1b2c3d4e5f",
+    "type": "trigger",
+    "z": "tab0001a1b2c3d4e",
+    "name": "Aucune trame depuis 3 s ?",
+    "op1": "En ligne",
+    "op2": "Hors ligne — aucune trame depuis 3 s",
+    "op1type": "str",
+    "op2type": "str",
+    "duration": "3",
+    "extend": true,
+    "overrideDelay": false,
+    "units": "s",
+    "reset": "",
+    "bytopic": "all",
+    "topic": "topic",
+    "outputs": 1,
+    "x": 320,
+    "y": 180,
+    "wires": [
+      [
+        "w002ca1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n002fa1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "température °C",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.temp / 10",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 40,
+    "wires": [
+      [
+        "w0011a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0030a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "humidité %",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.hum",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 85,
+    "wires": [
+      [
+        "w0012a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0031a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "luminosité %",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.light",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 130,
+    "wires": [
+      [
+        "w0013a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0032a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "courbe température",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.temp / 10",
+        "tot": "jsonata"
+      },
+      {
+        "t": "set",
+        "p": "topic",
+        "pt": "msg",
+        "to": "Température",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 175,
+    "wires": [
+      [
+        "w0014a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0033a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "courbe humidité",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.hum",
+        "tot": "jsonata"
+      },
+      {
+        "t": "set",
+        "p": "topic",
+        "pt": "msg",
+        "to": "Humidité",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 220,
+    "wires": [
+      [
+        "w0015a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0034a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "courbe luminosité",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.light",
+        "tot": "jsonata"
+      },
+      {
+        "t": "set",
+        "p": "topic",
+        "pt": "msg",
+        "to": "Luminosité",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 265,
+    "wires": [
+      [
+        "w0015a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0035a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "pompe %",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.pump",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 310,
+    "wires": [
+      [
+        "w0016a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0036a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "ventilateur % (max 100)",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "$min([payload.fan, 100])",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 355,
+    "wires": [
+      [
+        "w0017a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0037a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "éclairage %",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.led",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 400,
+    "wires": [
+      [
+        "w0018a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0038a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "mode",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.mode",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 445,
+    "wires": [
+      [
+        "w0019a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0039a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "interrupteur mode",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.mode = \"AUTO\" ? \"A\" : \"M\"",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 490,
+    "wires": [
+      [
+        "w001ba1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n003aa1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "interrupteur pompe",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.pump > 0 ? \"P1\" : \"P0\"",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 535,
+    "wires": [
+      [
+        "w001ca1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n003ba1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "interrupteur ventilateur",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.fan > 0 ? \"F1\" : \"F0\"",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 580,
+    "wires": [
+      [
+        "w001da1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n003ca1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "interrupteur éclairage",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.led > 0 ? \"E1\" : \"E0\"",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 625,
+    "wires": [
+      [
+        "w001ea1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n003da1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "aide",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.mode = \"AUTO\" ? \"Mode AUTO : les actionneurs suivent les seuils.\" : \"Mode MANUEL : commandez les actionneurs ci-dessous.\"",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 670,
+    "wires": [
+      [
+        "w001fa1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n003fa1b2c3d4e5f",
+    "type": "rbe",
+    "z": "tab0001a1b2c3d4e",
+    "name": "si changé",
+    "func": "rbe",
+    "gap": "",
+    "start": "",
+    "inout": "out",
+    "septopics": false,
+    "property": "payload",
+    "topi": "topic",
+    "x": 930,
+    "y": 715,
+    "wires": [
+      [
+        "w0023a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n003ea1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "seuil température °C",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.temperature_threshold / 10",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 715,
+    "wires": [
+      [
+        "n003fa1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0041a1b2c3d4e5f",
+    "type": "rbe",
+    "z": "tab0001a1b2c3d4e",
+    "name": "si changé",
+    "func": "rbe",
+    "gap": "",
+    "start": "",
+    "inout": "out",
+    "septopics": false,
+    "property": "payload",
+    "topi": "topic",
+    "x": 930,
+    "y": 760,
+    "wires": [
+      [
+        "w0024a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0040a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "seuil humidité",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.humidity_threshold",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 760,
+    "wires": [
+      [
+        "n0041a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0043a1b2c3d4e5f",
+    "type": "rbe",
+    "z": "tab0001a1b2c3d4e",
+    "name": "si changé",
+    "func": "rbe",
+    "gap": "",
+    "start": "",
+    "inout": "out",
+    "septopics": false,
+    "property": "payload",
+    "topi": "topic",
+    "x": 930,
+    "y": 805,
+    "wires": [
+      [
+        "w0025a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0042a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "seuil luminosité",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.light_threshold",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 805,
+    "wires": [
+      [
+        "n0043a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0044a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "étalonnage",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.dry_calibration & \" / \" & payload.wet_calibration",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 850,
+    "wires": [
+      [
+        "w0026a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0045a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "mesure brute",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.humidity_raw & \" / 4095\"",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 895,
+    "wires": [
+      [
+        "w0027a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0046a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "watchdog",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.watchdog_resets",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 940,
+    "wires": [
+      [
+        "w0028a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0047a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "temps pompe",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "$floor(payload.pump_runtime_s / 60) & \" min\"",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 985,
+    "wires": [
+      [
+        "w0029a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0048a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "temps ventilateur",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "$floor(payload.fan_runtime_s / 60) & \" min\"",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 1030,
+    "wires": [
+      [
+        "w002aa1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0049a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "temps éclairage",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "$floor(payload.led_runtime_s / 60) & \" min\"",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 720,
+    "y": 1075,
+    "wires": [
+      [
+        "w002ba1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n000da1b2c3d4e5f",
+    "type": "json",
+    "z": "tab0001a1b2c3d4e",
+    "name": "Texte → objet",
+    "property": "payload",
+    "action": "obj",
+    "pretty": false,
+    "x": 470,
+    "y": 120,
+    "wires": [
+      [
+        "n002fa1b2c3d4e5f",
+        "n0030a1b2c3d4e5f",
+        "n0031a1b2c3d4e5f",
+        "n0032a1b2c3d4e5f",
+        "n0033a1b2c3d4e5f",
+        "n0034a1b2c3d4e5f",
+        "n0035a1b2c3d4e5f",
+        "n0036a1b2c3d4e5f",
+        "n0037a1b2c3d4e5f",
+        "n0038a1b2c3d4e5f",
+        "n0039a1b2c3d4e5f",
+        "n003aa1b2c3d4e5f",
+        "n003ba1b2c3d4e5f",
+        "n003ca1b2c3d4e5f",
+        "n003da1b2c3d4e5f",
+        "n003ea1b2c3d4e5f",
+        "n0040a1b2c3d4e5f",
+        "n0042a1b2c3d4e5f",
+        "n0044a1b2c3d4e5f",
+        "n0045a1b2c3d4e5f",
+        "n0046a1b2c3d4e5f",
+        "n0047a1b2c3d4e5f",
+        "n0048a1b2c3d4e5f",
+        "n0049a1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0020a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "commande T (dixièmes °C)",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "\"T\" & $round(payload * 10)",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 1380,
+    "y": 700,
+    "wires": [
+      [
+        "n001aa1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0021a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "commande H",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "\"H\" & payload",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 1380,
+    "y": 750,
+    "wires": [
+      [
+        "n001aa1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n0022a1b2c3d4e5f",
+    "type": "change",
+    "z": "tab0001a1b2c3d4e",
+    "name": "commande L",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "\"L\" & payload",
+        "tot": "jsonata"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 1380,
+    "y": 800,
+    "wires": [
+      [
+        "n001aa1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n001aa1b2c3d4e5f",
+    "type": "delay",
+    "z": "tab0001a1b2c3d4e",
+    "name": "1 commande / 150 ms",
+    "pauseType": "rate",
+    "timeout": "5",
+    "timeoutUnits": "seconds",
+    "rate": "1",
+    "nbRateUnits": "0.15",
+    "rateUnits": "second",
+    "randomFirst": "1",
+    "randomLast": "5",
+    "randomUnits": "seconds",
+    "drop": false,
+    "allowrate": false,
+    "outputs": 1,
+    "x": 1600,
+    "y": 600,
+    "wires": [
+      [
+        "n004ba1b2c3d4e5f"
+      ]
+    ]
+  },
+  {
+    "id": "n004ba1b2c3d4e5f",
+    "type": "serial out",
+    "z": "tab0001a1b2c3d4e",
+    "name": "Nucleo (commandes)",
+    "serial": "cfg0002a1b2c3d4e",
+    "x": 1800,
+    "y": 600,
+    "wires": []
+  }
+]

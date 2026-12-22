@@ -1,0 +1,11 @@
+#Fichier de debug
+
+Debug/
+Release/
+
+#Fichier système MacOS
+.DS_Store
+
+#Doxygen : seul le PDF est versionné
+doc/*
+!doc/documentation-serre.pdf
