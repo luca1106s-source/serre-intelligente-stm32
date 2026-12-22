@@ -32,13 +32,13 @@
 /** @brief Vitesse d'un moteur à l'arrêt en %. */
 #define MOTOR_STOP 0U
 
-/** @brief Hystérésis de la pompe elle s'arrete quand l'humidité dépasse le seuil de cette valeur en %. */
+/** @brief Hystérésis de la pompe : elle s'arrête quand l'humidité dépasse le seuil de cette valeur, en %. */
 #define HUMIDITY_HYSTERESIS 5U
 
 /** @brief Seuil d'humidité maximal réglable en %, pour que seuil + hystérésis reste atteignable (moins de 100 %). */
 #define HUMIDITY_THRESHOLD_MAX (HUMIDITY_MAX - HUMIDITY_HYSTERESIS - 1U)
 
-/** @brief Hystérésis du ventilateur il s'arrete quand la temperature descend en dessous du seuil moins cette valeur en°C. */
+/** @brief Hystérésis du ventilateur : il s'arrête quand la température descend sous le seuil moins cette valeur, en dixièmes de °C. */
 #define TEMPERATURE_HYSTERESIS 10U
 
 /** @brief Durée d'un arrosage en mode auto en ms. */
@@ -50,7 +50,7 @@
 /** @brief Luminosité de la LED éteinte en %. */
 #define LED_BRIGHTNESS_STOP 0U
 
-/** @brief Hystérésis de l'éclairage la LED se stoppe quand la luminosité dépasse le seuil de cette valeur en %. */
+/** @brief Hystérésis de l'éclairage : la LED s'éteint quand la luminosité dépasse le seuil de cette valeur, en %. */
 #define LIGHT_HYSTERESIS 5U
 
 /** @brief Intervalle entre deux envois sur la liaison série en ms. */
@@ -70,14 +70,14 @@ extern IWDG_HandleTypeDef hiwdg;
 
 static uint32_t last_repeat_ms = 0;  /**< Moment de la dernière répétition en ms. */
 static uint32_t pump_start = 0;      /**< Moment du début de l'étape d'arrosage actuelle en ms. */
-static int32_t temperature = 0;      /**< Température mesurée en °C. */
+static int32_t temperature = 0;      /**< Température mesurée en dixièmes de °C. */
 static uint32_t last_send_ms = 0;    /**< Moment du dernier envoi sur la liaison série en ms. */
 static uint32_t pump_runtime_ms = 0; /**< Temps de fonctionnement de la pompe en ms. */
 static uint32_t fan_runtime_ms = 0;  /**< Temps de fonctionnement du ventilateur en ms. */
 static uint32_t led_runtime_ms = 0;  /**< Temps d'allumage de la LED en ms. */
 static uint32_t last_runtime_ms = 0; /**< Moment de la dernière mise à jour de ces compteurs en ms. */
 
-static uint16_t temperature_threshold = 250; /**< Seuil de température en °C. */
+static uint16_t temperature_threshold = 250; /**< Seuil de température en dixièmes de °C. */
 static uint16_t humidity_threshold = 40;     /**< Seuil d'humidité en %. */
 static uint16_t light_threshold = 60;        /**< Seuil de luminosité en %. */
 static uint16_t humidity_raw = 0;            /**< Mesure brute du capteur d'humidité. */

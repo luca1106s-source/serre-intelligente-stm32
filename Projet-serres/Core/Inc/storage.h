@@ -18,10 +18,10 @@
 typedef struct {
     uint16_t dry_calibration;       /**< Mesure brute du capteur d'humidité en terre sèche. */
     uint16_t wet_calibration;       /**< Mesure brute du capteur d'humidité en terre mouillée. */
-    uint16_t temperature_threshold; /**< Seuil de température en °C. */
+    uint16_t temperature_threshold; /**< Seuil de température en dixièmes de °C. */
     uint16_t humidity_threshold;    /**< Seuil d'humidité en %. */
     uint16_t light_threshold;       /**< Seuil de luminosité en %. */
-    uint16_t watchdog_resets;       /**< Nombre de redémarrages issue du watchdog. */
+    uint16_t watchdog_resets;       /**< Nombre de redémarrages provoqués par le watchdog. */
     uint32_t pump_runtime_ms;       /**< Temps de fonctionnement de la pompe en ms. */
     uint32_t fan_runtime_ms;        /**< Temps de fonctionnement du ventilateur en ms. */
     uint32_t led_runtime_ms;        /**< Temps d'allumage de la LED en ms. */

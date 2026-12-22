@@ -15,9 +15,9 @@
  * @brief  Lit la température mesurée par le capteur TMP235.
  *
  * Fait une conversion avec l'ADC et la lisse avec une moyenne glissante
- * sur 8 mesures.
+ * sur 32 mesures.
  *
- * @param[out] temperature  Adresse de la variable qui reçoit la température.
+ * @param[out] temperature  Adresse de la variable qui reçoit la température, en dixièmes de °C.
  *
  * @retval true   Mesure réussie.
  * @retval false  Erreur de l'ADC (la variable n'est pas modifiée).

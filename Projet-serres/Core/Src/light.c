@@ -17,11 +17,11 @@
 /** @brief Luminosité maximale en %. */
 #define LIGHT_PERCENT_MAX 100U
 
-/** @brief ADC1 lecture des port analogique */
+/** @brief ADC1, lecture des entrées analogiques. */
 extern ADC_HandleTypeDef hadc1;
 
 /**
- * @brief  Lisse les mesures en faisant la moyenne des 8 dernières valeurs.
+ * @brief  Lisse les mesures en faisant la moyenne des 32 dernières valeurs.
  *
  * @param[in] new_meas  Nouvelle mesure brute de l'ADC.
  *

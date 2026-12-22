@@ -35,9 +35,9 @@ void lcd_resync(void);
  * Chaque écran n'utilise qu'une partie des paramètres.
  *
  * @param[in] screen                 Écran à afficher.
- * @param[in] temperature_threshold  Seuil de température en °C.
+ * @param[in] temperature_threshold  Seuil de température en dixièmes de °C.
  * @param[in] humidity_threshold     Seuil d'humidité en %.
- * @param[in] temperature            Température mesurée en °C.
+ * @param[in] temperature            Température mesurée en dixièmes de °C.
  * @param[in] humidity               Humidité mesurée en %.
  * @param[in] mode                   Mode de la serre.
  * @param[in] pump                   État de la pompe ON/OFF.

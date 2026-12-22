@@ -1,34 +1,101 @@
 # Serre intelligente — STM32G031K8
 
-Projet Microcontrôleur, réalisé par **Lucas Olivet** et **Axel Guilly**.
+![Maquette de la serre : carte Nucleo, écran LCD, pompe, ventilateur et capteurs](docs/images/montage.jpg)
 
-L'objectif de ce projet était de réaliser une mini-serre de démonstration. Elle doit mesurer la température de l'air,
-l'humidité du sol et la luminosité, les afficher sur un écran LCD, et piloter une pompe, un ventilateur et un éclairage LED.
+Mini-serre automatique pilotée par un microcontrôleur STM32 et programmée en C avec la bibliothèque HAL de ST.
+Elle mesure la température, l'humidité du sol et la luminosité, puis commande une pompe, un ventilateur et un éclairage.
+Elle se règle avec quatre boutons et un écran LCD, fonctionne sans PC et peut être supervisée depuis Node-RED.
 
-Deux modes sont disponibles :
+Projet du module Microcontrôleur (CESI, 4e année), réalisé en binôme par **Lucas Olivet** et **Axel Guilly**.
 
-- Mode manuel, avec les boutons ou depuis un PC.
-- Mode automatique, selon des seuils réglables par l'utilisateur.
+## Points techniques
 
-Le programme est écrit en language C avec la bibliothèque HAL de STmicroélectronic dans une écriture bas niveau.
+- **Régulation automatique** avec hystérésis, et arrosage par cycles géré par une machine à états.
+- **Boutons lus toutes les 1 ms** dans l'interruption SysTick : anti-rebond de 20 ms, appui court, appui long.
+- **Commande des moteurs en PWM** (1 kHz), avec une rampe de démarrage pour limiter le pic de courant.
+- **Réglages conservés en flash**, dans une page réservée par le script du linker, avec signature et somme de contrôle.
+- **Watchdog matériel** : la carte redémarre seule si le programme se bloque.
+- **Pilote d'écran HD44780** écrit pour le projet, en mode 4 bits, avec resynchronisation automatique.
+- **Liaison série** : mesures envoyées en JSON, commandes reçues par interruption.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    T["Température<br/>TMP235"] -->|ADC| N
+    H["Humidité du sol<br/>capteur capacitif"] -->|ADC| N
+    L["Luminosité"] -->|ADC| N
+    B["4 boutons"] -->|GPIO| N
+    N["Nucleo<br/>STM32G031K8<br/>éclairage : LED LD3"]
+    N -->|"GPIO, 4 bits"| E["Écran LCD 2x16"]
+    N -->|"PWM 1 kHz"| M["MotoDriver2<br/>pont en H L298N"]
+    M --> P["Pompe"]
+    M --> V["Ventilateur"]
+    N <-->|"UART, JSON"| PC["PC, Node-RED<br/>(facultatif)"]
+    A["4 piles AA"] -->|6 V| M
+    M -->|5 V| N
+```
+
+### Arrosage en mode automatique
+
+L'eau met du temps à atteindre le capteur : arroser sans s'arrêter jusqu'au seuil noierait la plante.
+La pompe suit donc des cycles courts.
+
+```mermaid
+stateDiagram-v2
+    state "Repos (pompe à 0 %)" as Repos
+    state "Arrosage (pompe à 100 %)" as Arrosage
+    state "Pause (pompe à 0 %)" as Pause
+    [*] --> Repos
+    Repos --> Arrosage : humidité sous le seuil
+    Arrosage --> Pause : 3 s écoulées
+    Pause --> Arrosage : 30 s écoulées
+    Arrosage --> Repos : humidité au-dessus du seuil + 5 %
+    Pause --> Repos : humidité au-dessus du seuil + 5 %
+```
+
+## Aperçu
+
+| Accueil | Pilotage | Seuil d'humidité |
+|---|---|---|
+| ![Écran d'accueil](docs/images/ecran-accueil.jpg) | ![Écran de pilotage](docs/images/ecran-pilotage.jpg) | ![Écran du seuil d'humidité](docs/images/ecran-seuil-humidite.jpg) |
+| **Étalonnage** | **Seuil de température** | **Seuil de luminosité** |
+| ![Écran d'étalonnage](docs/images/ecran-etalonnage.jpg) | ![Écran du seuil de température](docs/images/ecran-seuil-temperature.jpg) | ![Écran du seuil de luminosité](docs/images/ecran-seuil-luminosite.jpg) |
+
+Exemple d'affichage du tableau de bord Node-RED (flow à importer : [node-red/flow-serre.json](node-red/flow-serre.json),
+port série à adapter à son PC) :
+
+![Tableau de bord Node-RED](docs/images/tableau-de-bord-node-red.png)
+
+## Problèmes rencontrés
+
+| Problème | Cause | Solution |
+|---|---|---|
+| La pompe et le ventilateur se déclenchaient tout seuls | Les parasites des moteurs créaient de faux appuis, car les boutons étaient lus par interruption externe (EXTI) | Lecture toutes les 1 ms : un changement n'est validé qu'après 20 ms de lecture stable |
+| L'écran affichait des caractères erronés | En mode 4 bits, un parasite suffit à décaler la communication quand un moteur démarre ou s'arrête | Resynchronisation 300 ms après chaque changement d'état d'un moteur, puis toutes les 0,5 s tant qu'il tourne |
+
+Bugs corrigés dans la version `v1.1` :
+
+- la pompe pouvait rester allumée en quittant le mode AUTO avec le bouton pendant un arrosage ;
+- avec un seuil d'humidité de 95 % ou plus, l'arrosage ne s'arrêtait jamais : le seuil est maintenant limité à 94 % ;
+- un étalonnage invalide fait en mode AUTO déclenchait l'arrosage : il n'est plus possible qu'en mode MANU ;
+- la configuration Release ne réservait pas la page de flash des réglages.
 
 ## Matériel
 
 | Élément | Référence |
 |---|---|
-| Microcontrôleur | Carte Nucleo-32 STM32G031K8 |
-| Capteur de température | TMP235 (sortie analogique) |
-| Capteur d'humidité du sol | Seeed 101020614 (capacitif) |
-| Capteur de luminosité |Photorésistance |
+| Microcontrôleur | [Carte Nucleo-32 STM32G031K8](https://www.st.com/en/evaluation-tools/nucleo-g031k8.html) |
+| Capteur de température | [TMP235](https://www.ti.com/product/TMP235) (sortie analogique) |
+| Capteur d'humidité du sol | [Seeed 101020614](https://wiki.seeedstudio.com/Grove-Capacitive_Moisture_Sensor-Corrosion-Resistant/) (capacitif) |
+| Capteur de luminosité | Photorésistance |
 | Écran | LCD 2x16, contrôleur HD44780, mode 4 bits |
 | Pompe | Pas de référence exacte |
 | Ventilateur | Sunon MF50100V1 |
-| Commande des moteurs | Carte MotoDriver2 (Joy-IT, pont en H L298N) |
-| Éclairage | Led de la nucleo |
+| Commande des moteurs | [Carte MotoDriver2](https://joy-it.net/en/products/SBC-Motodriver2) (Joy-IT, pont en H L298N) |
+| Éclairage | LED LD3 de la Nucleo |
 | Interface | 4 boutons poussoirs (MODE, LED, VENTILATEUR, POMPE) |
-| Alimentation | 4x1,5 V |
-
-Les documentations des composants sont dans [datasheets/datasheets](datasheets/datasheets).
+| Alimentation | 4 piles AA de 1,5 V (6 V) |
 
 ## Câblage
 
@@ -37,10 +104,10 @@ Les documentations des composants sont dans [datasheets/datasheets](datasheets/d
 | Capteur de température | PA0 | A0 | ADC1, canal 0 |
 | Capteur d'humidité | PA1 | A1 | ADC1, canal 1 |
 | Capteur de luminosité | PA4 | A2 | ADC1, canal 4 |
-| Bouton MODE (Bleu)| PB5 | D11 | Entrée, pull-up |
-| Bouton LED (Vert)| PA15 | D2 | Entrée, pull-up |
-| Bouton VENTILATEUR (Blanc)| PA7 | A7 | Entrée, pull-up |
-| Bouton POMPE (Rouge)| PB4 | D12 | Entrée, pull-up |
+| Bouton MODE (Bleu) | PB5 | D11 | Entrée, pull-up |
+| Bouton LED (Vert) | PA15 | D2 | Entrée, pull-up |
+| Bouton VENTILATEUR (Blanc) | PA7 | A7 | Entrée, pull-up |
+| Bouton POMPE (Rouge) | PB4 | D12 | Entrée, pull-up |
 | LCD RS / E | PB1 / PA10 | D3 / D4 | Sortie GPIO |
 | LCD D4 / D5 / D6 / D7 | PA9 / PB2 / PB8 / PB9 | D5 / D7 / D8 / D10 | Sortie GPIO |
 | Pompe | PA8 | D9 | PWM TIM1 canal 1 → MotoDriver2 Input 1 |
@@ -51,7 +118,7 @@ Les documentations des composants sont dans [datasheets/datasheets](datasheets/d
 - Les boutons sont reliés entre leur broche et **GND** (pull-up interne activée).
 - Les capteurs sont alimentés en **3,3 V** pour ne pas dépasser la plage de l'ADC.
 - Les PWM tournent à **1 kHz** (prescaler 15, période 999).
-- La MotoDriver2 est alimentée en 4x1,5 V. Son **GND est commun avec celui de la Nucleo**.
+- La MotoDriver2 est alimentée par les 4 piles (6 V). Son **GND est commun avec celui de la Nucleo**.
   Les entrées Input 2 et Input 4 sont reliées à GND (les moteurs ne tournent que dans un sens).
 
 Brochage généré par CubeMX : [Projet-serres/Projet-serres.pdf](Projet-serres/Projet-serres.pdf)
@@ -187,6 +254,7 @@ Laisser environ 0,2 s entre deux commandes.
 - **Sauvegarde en flash** : l'étalonnage, les seuils, les temps de fonctionnement et le compteur de watchdog
   sont conservés sans alimentation. Une somme de contrôle détecte les données abîmées.
   Les seuils réglés avec les boutons sont enregistrés en quittant l'écran.
+  Les temps de fonctionnement sont enregistrés en même temps que les réglages.
 - **Watchdog (IWDG)** : si le programme se bloque, la carte redémarre toute seule au bout d'environ 4 s.
 - **Mesures filtrées** : moyenne glissante sur 32 mesures pour chaque capteur.
 - **Écran auto-réparé** : il est resynchronisé toutes les 5 s, ou toutes les 0,5 s quand un moteur tourne, car les parasites peuvent le brouiller.
@@ -206,9 +274,4 @@ doxygen Doxyfile
 open doc/html/index.html
 ```
 
-## Organisation Git
-
-- `main` : version rendue, modifiée uniquement par Pull Request depuis `dev`.
-- `dev` : base de travail commune.
-- `dev_xxx` : une branche par fonctionnalité, créée à partir de `dev`.
-- Les dossiers `Debug/`, `Release/` et `doc/` sont ignorés (`.gitignore`).
+Le dossier `doc/` est généré sur le PC et n'est pas versionné.

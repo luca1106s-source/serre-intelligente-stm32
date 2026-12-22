@@ -15,7 +15,7 @@
  * @brief  Lit la mesure brute du capteur d'humidité.
  *
  * Fait une conversion avec l'ADC et la lisse avec une moyenne glissante
- * sur 8 mesures.
+ * sur 32 mesures.
  *
  * @param[out] raw  Adresse de la variable qui reçoit la mesure.
  *
@@ -33,7 +33,7 @@ bool sensor_read_raw(uint16_t *raw);
  * @param[in] dry_calibration  Mesure brute enregistrée en terre sèche 0 %.
  * @param[in] wet_calibration  Mesure brute enregistrée en terre mouillée 100 %.
  *
- * @return Humiditée en % entre 0 et 100.
+ * @return Humidité en % entre 0 et 100.
  */
 uint8_t humidity_percent(uint16_t raw, uint16_t dry_calibration, uint16_t wet_calibration);
 

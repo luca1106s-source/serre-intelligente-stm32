@@ -15,7 +15,7 @@
  * @brief  Lit la luminosité mesurée par le capteur.
  *
  * Fait une conversion avec l'ADC et la lisse avec une moyenne glissante
- * sur 8 mesures.
+ * sur 32 mesures.
  *
  * @param[out] light  Adresse de la variable qui reçoit la luminosité en %.
  *

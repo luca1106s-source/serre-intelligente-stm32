@@ -8,7 +8,7 @@
 #ifndef INC_GREENHOUSE_H_
 #define INC_GREENHOUSE_H_
 
-/** @brief Température maximale réglable et affichable en °C. */
+/** @brief Température maximale réglable et affichable, en dixièmes de °C (1000 = 100,0 °C). */
 #define TEMPERATURE_MAX 1000U
 
 /** @brief Humidité maximale affichable en %. */

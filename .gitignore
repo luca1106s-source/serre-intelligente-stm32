@@ -6,6 +6,8 @@ Release/
 #Fichier système MacOS
 .DS_Store
 
-#Doxygen : seul le PDF est versionné
-doc/*
-!doc/documentation-serre.pdf
+#Doxygen : documentation générée, non versionnée
+doc/
+
+#Fichier modifié automatiquement par STM32CubeIDE
+Projet-serres/.settings/language.settings.xml

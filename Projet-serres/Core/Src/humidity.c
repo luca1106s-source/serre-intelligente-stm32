@@ -7,16 +7,16 @@
 #include "main.h"
 #include "humidity.h"
 
-/** @brief Nombre de mesures moyennés par moving_average(). */
+/** @brief Nombre de mesures moyennées par moving_average(). */
 #define MEAS_COUNT 32U
 
-/** @brief ADC1 lecture des port analogique */
+/** @brief ADC1, lecture des entrées analogiques. */
 extern ADC_HandleTypeDef hadc1;
 
 /**
- * @brief  Lisse les mesures en faisant la moyenne des 8 dernières valeurs.
+ * @brief  Lisse les mesures en faisant la moyenne des 32 dernières valeurs.
  *
- Au démarrage tant qu'il y a moins de 8 mesures, la moyenne porte sur celles déjà reçues.
+ * Au démarrage, tant qu'il y a moins de 32 mesures, la moyenne porte sur celles déjà reçues.
  *
  * @param[in] new_meas  Nouvelle mesure brute de l'ADC.
  *

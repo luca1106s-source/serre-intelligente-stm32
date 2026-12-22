@@ -96,10 +96,10 @@ static void lcd_set_cursor(uint8_t line, uint8_t column) {
 }
 
 /**
- * @brief  Défini les plafond pour que les mesures pour qu'elles tiennent sur l'afficheur.
+ * @brief  Plafonne les mesures pour qu'elles tiennent sur l'afficheur.
  *
  * @param[in,out] hum    Humidité en %.
- * @param[in,out] temp   Température en °C.
+ * @param[in,out] temp   Température en dixièmes de °C.
  * @param[in,out] light  Luminosité en %.
  */
 static void lcd_clamp(uint8_t *hum, uint16_t *temp, uint8_t *light) {
